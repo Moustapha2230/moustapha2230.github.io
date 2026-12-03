@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Génère index.html (anglais, par défaut) et fr.html (français). Modifier ici puis : python3 build.py"""
 from html import escape as e
-import os
+import os, json
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MAIL = "moustaphamm2000@gmail.com"
 LI = "https://www.linkedin.com/in/mohamed-el-moustapha-mohamed-el-maouloud"
 NAME = "Mohamed El Moustapha"
+SITE = "https://moustapha2230.github.io/"
+GH = "https://github.com/Moustapha2230"
 FULL = "Mohamed El Moustapha Mohamed El Maouloud"
 # chaque texte = (français, anglais)
 T = dict(
@@ -75,6 +77,10 @@ def page(i):
         media = f'<img src="images/{img}.webp" alt="{e(n)}" loading="lazy">' if img else '<b>Univ<i>Stage</i></b>'
         link = f'<a class="more" href="{url}" target="_blank" rel="noopener">{t(lab)} <span aria-hidden="true">↗</span></a>' if url else ''
         return f'<article class="card"><div class="shot{"" if img else " shot--text"}">{media}</div><div class="card__b"><p class="kind">{x(typ)}</p><h3>{n}</h3><p class="ind"><span>{t("ind")}</span> {x(ind)}</p><p>{x(d)}</p><p class="tags">{x(tags)}</p>{link}</div></article>'
+    url = SITE + ("fr.html", "")[i]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "inLanguage": ("fr", "en")[i],
+        "mainEntity": {"@type": "Person", "name": FULL, "alternateName": NAME, "jobTitle": "Full Stack Developer",
+        "url": SITE, "image": SITE + "images/photo.webp", "sameAs": [LI, GH]}}, ensure_ascii=False)
     loc = lambda v: v if isinstance(v, str) else v[i]
     chips = lambda v: "".join(f"<span>{k}</span>" for k in loc(v).split(", "))
     def job(j):
@@ -88,10 +94,11 @@ def page(i):
 <html lang="{("fr","en")[i]}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{NAME} — Full Stack Developer</title>
+<title>{FULL} — Full Stack Developer</title>
 <meta name="description" content="{t("desc")}">
-<meta property="og:type" content="website"><meta property="og:title" content="{NAME} — Full Stack Developer"><meta property="og:description" content="{t("desc")}">
-<link rel="alternate" hreflang="fr" href="fr.html"><link rel="alternate" hreflang="en" href="index.html">
+<meta property="og:type" content="website"><meta property="og:title" content="{FULL} — Full Stack Developer"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="{t("desc")}">
+<link rel="canonical" href="{url}"><link rel="alternate" hreflang="fr" href="{SITE}fr.html"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="x-default" href="{SITE}">
+<script type="application/ld+json">{ld}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23141513'/%3E%3Ctext x='50' y='70' font-size='56' font-weight='700' font-family='sans-serif' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -127,3 +134,6 @@ def page(i):
 '''
 for i, f in enumerate(("fr.html", "index.html")):
     open(f, "w").write(page(i))
+
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ("", "fr.html")) + "</urlset>\n")
