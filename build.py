@@ -4,7 +4,7 @@ from html import escape as e
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MAIL = "moustaphamm2000@gmail.com"
-LI = "https://www.linkedin.com/in/mohamed-el-moustapha-mohmed-el-maouloud-263367267"
+LI = "https://www.linkedin.com/in/mohamed-el-moustapha-mohamed-el-maouloud"
 NAME = "Mohamed El Moustapha"
 FULL = "Mohamed El Moustapha Mohamed El Maouloud"
 # chaque texte = (français, anglais)
