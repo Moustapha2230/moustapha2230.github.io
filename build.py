@@ -52,7 +52,7 @@ SK = [(("Front-end","Front end"),"HTML5, CSS3, JavaScript, TypeScript, Angular, 
  (("Méthodes","Methods"),"Agile, Scrum, SEO, PWA"),
  (("Savoir-être","Soft skills"),(("Travail en équipe, Communication, Autonomie, Relation client"),("Teamwork, Communication, Autonomy, Client relations")))]
 # période, lieu, poste, entreprise, logo, description, points, technologies
-EXP = [(("Janv. – juin 2025","Jan – Jun 2025"),("Sfax, Tunisie","Sfax, Tunisia"),("Développeur web, projet de fin d'études","Web Developer, Final-year Project"),"Mega Pixel",None,
+EXP = [(("Janv. – juin 2025","Jan – Jun 2025"),("Sfax, Tunisie","Sfax, Tunisia"),("Développeur web, projet de fin d'études","Web Developer, Final-year Project"),"Mega Pixel","megapixel.png",
   ("Réalisation de mon projet de fin d'études de licence au sein de l'entreprise.","Completed my bachelor's final-year project within the company."),
   (("Développement en PHP avec Laravel","Vues avec le moteur de templates Blade","Travail selon la méthode agile Scrum"),("Development in PHP with Laravel","Views built with the Blade templating engine","Agile work following Scrum")),"PHP, Laravel, Blade, Agile, Scrum"),
  (("Mai – juil. 2024","May – Jul 2024"),("Mauritanie","Mauritania"),("Stagiaire infrastructures IT et bases de données","IT Infrastructure & Database Intern"),"BMCI","bmci.png",
