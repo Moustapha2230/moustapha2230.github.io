@@ -96,6 +96,7 @@ def page(i):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{FULL} — Full Stack Developer</title>
 <meta name="description" content="{t("desc")}">
+<meta name="google-site-verification" content="_fxjzdiZhAwWrMppBwppGEbAckA-fn-e_YZTNWrHevM">
 <meta property="og:type" content="website"><meta property="og:title" content="{FULL} — Full Stack Developer"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}images/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="{t("desc")}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="fr" href="{SITE}fr.html"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="x-default" href="{SITE}">
 <script type="application/ld+json">{ld}</script>
