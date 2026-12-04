@@ -15,7 +15,8 @@ T = dict(
  gmail=("Écrire avec Gmail","Write with Gmail"), exp=("Expérience","Experience"), etitle=("Expérience","Experience"),
  projects=("Projets","Projects"), services=("Services","Services"), skills=("Compétences","Skills"), path=("Parcours","Background"), contact=("Contact","Contact"), menu=("Menu","Menu"),
  h1=("Je conçois et développe des solutions logicielles de bout en bout, qui transforment les besoins métier en produits fiables et évolutifs.","I design and develop end-to-end software solutions that turn business requirements into reliable, scalable products."),
- lead=("",""),
+ lead=("Formé dans deux écoles d'ingénieurs : l'École Supérieure Polytechnique de Dakar et Polytechnique des Sciences Avancées de Sfax.","Trained at two engineering schools: École Supérieure Polytechnique de Dakar and Polytechnique des Sciences Avancées de Sfax."),
+ cv=("Télécharger mon CV","Download my CV"), code=("Voir sur GitHub","View on GitHub"), demo=("Voir la démo","Live demo"),
  see=("Voir les projets","View projects"), write=("Me contacter","Get in touch"),
  visit=("Voir le site","Visit site"), open=("Ouvrir l'application","Open the app"),
  ptitle=("Projets réalisés","Selected projects"), stitle=("Ce que je fais","What I do"), ktitle=("Compétences","Skills"), ttitle=("Parcours","Background"),
@@ -26,19 +27,19 @@ T = dict(
 PROJ = [
  ("campuspro","Campus Pro",("Gestion scolaire","School management"),
   ("Plateforme utilisée par plusieurs écoles de Nouakchott pour gérer les étudiants, les enseignants et les finances, avec des rôles et permissions.","Platform used by several schools in Nouakchott to manage students, teachers and finances, with roles and permissions."),
-  ("Étudiants · Enseignants · Finances","Students · Teachers · Finances"),"https://www.campusproapp.com/connexion","open",('Éducation / EdTech', 'Education / EdTech')),
+  ("Étudiants · Enseignants · Finances","Students · Teachers · Finances"),"https://www.campusproapp.com/connexion","open",('Éducation / EdTech', 'Education / EdTech'),None),
  ("maleck","Maleck Parfums",("E-commerce","E-commerce"),
   ("Boutique en ligne d'une marque de parfums en Mauritanie : commande, paiement à la livraison, contact WhatsApp et espace d'administration.","Online store for a perfume brand in Mauritania: ordering, cash on delivery, WhatsApp contact and an admin area."),
-  ("Back-office · Responsive","Back office · Responsive"),"https://maleckparfums.shop","visit",('E-commerce / Parfumerie', 'E-commerce / Fragrance')),
+  ("JavaScript · Supabase · Cloudflare","JavaScript · Supabase · Cloudflare"),"https://maleckparfums.shop","visit",('E-commerce / Parfumerie', 'E-commerce / Fragrance'),"maleck-parfums"),
  ("supmanagement","Sup'Management Mauritanie",("Site institutionnel","Institutional website"),
   ("Site officiel de l'université : formations, admissions, candidature en ligne et actualités.","The university's official website: programmes, admissions, online applications and news."),
-  ("Candidature en ligne · SEO","Online applications · SEO"),"https://supmanagement-mauritanie.com","visit",('Enseignement supérieur', 'Higher Education')),
+  ("Laravel 13 · Filament · Tailwind · SEO","Laravel 13 · Filament · Tailwind · SEO"),"https://supmanagement-mauritanie.com","visit",('Enseignement supérieur', 'Higher Education'),"supmanagement-mauritanie"),
  ("salati","Salati — صلاتي",("Application web, en binôme","Web app, built in a pair"),
   ("Horaires de prière via l'API AlAdhan avec repli hors ligne, Qibla, Tasbih et recherche de villes.","Prayer times through the AlAdhan API with offline fallback, Qibla, Tasbih and city search."),
-  ("Angular 19 · TypeScript · PWA","Angular 19 · TypeScript · PWA"),None,None,('Application religieuse', 'Faith & Lifestyle')),
+  ("Angular 19 · TypeScript · PWA","Angular 19 · TypeScript · PWA"),"https://moustapha2230.github.io/salati/","demo",('Application religieuse', 'Faith & Lifestyle'),"salati"),
  (None,"UnivStage",("Gestion des stages","Internship management"),
   ("Les entreprises publient leurs offres, les étudiants trouvent leur stage et les encadrants suivent les rapports.","Companies post offers, students find internships and supervisors follow the reports."),
-  ("Laravel · PHP","Laravel · PHP"),None,None,('Enseignement supérieur', 'Higher Education'))]
+  ("Laravel · PHP · MySQL · AdminLTE","Laravel · PHP · MySQL · AdminLTE"),None,None,('Enseignement supérieur', 'Higher Education'),"univstage")]
 SERV = [(("Sites web","Websites"),("Vitrines et sites institutionnels, adaptés au mobile et au référencement.","Showcase and institutional sites, mobile-friendly and SEO-ready.")),
  (("E-commerce","E-commerce"),("Catalogue, commandes et espace d'administration.","Catalogue, orders and an admin area.")),
  (("Applications et PWA","Apps and PWAs"),("Applications installables, utilisables hors ligne.","Installable applications that work offline.")),
@@ -47,7 +48,9 @@ SERV = [(("Sites web","Websites"),("Vitrines et sites institutionnels, adaptés 
  (("Mise en ligne","Deployment"),("Hébergement, domaines, sauvegardes et maintenance.","Hosting, domains, backups and maintenance."))]
 SK = [(("Front-end","Front end"),"HTML5, CSS3, JavaScript, TypeScript, Angular, React, Blade, Sass, Responsive design"),
  (("Back-end","Back end"),"PHP, Laravel, Node.js, Python, REST API, MVC"),
- (("Bases de données","Databases"),"SQL, MySQL, PostgreSQL, MongoDB"),
+ (("Mobile","Mobile"),"Flutter, React Native, PWA"),
+ (("ERP et CRM","ERP & CRM"),(("Odoo, Modules Python, CRM sur mesure"),("Odoo, Python modules, Custom CRM"))),
+ (("Bases de données","Databases"),"SQL, MySQL, PostgreSQL, MongoDB, Supabase, Firebase"),
  (("Infrastructure et outils","Infrastructure & tools"),"Linux, Bash, Git, Docker, IT infrastructure"),
  (("Méthodes","Methods"),"Agile, Scrum, SEO, PWA"),
  (("Savoir-être","Soft skills"),(("Travail en équipe, Communication, Autonomie, Relation client"),("Teamwork, Communication, Autonomy, Client relations")))]
@@ -73,9 +76,10 @@ def page(i):
     t = lambda k: e(T[k][i], quote=False)
     x = lambda p: e(p[i], quote=False)
     def proj(p):
-        img,n,typ,d,tags,url,lab,ind = p
+        img,n,typ,d,tags,url,lab,ind,repo = p
         media = f'<img src="images/{img}.webp" alt="{e(n)}" loading="lazy">' if img else '<b>Univ<i>Stage</i></b>'
-        link = f'<a class="more" href="{url}" target="_blank" rel="noopener">{t(lab)} <span aria-hidden="true">↗</span></a>' if url else ''
+        link = (f'<a href="{url}" target="_blank" rel="noopener">{t(lab)} <span aria-hidden="true">↗</span></a>' if url else '') + (f'<a href="{GH}/{repo}" target="_blank" rel="noopener">{t("code")} <span aria-hidden="true">↗</span></a>' if repo else '')
+        link = f'<p class="more">{link}</p>' if link else ''
         return f'<article class="card"><div class="shot{"" if img else " shot--text"}">{media}</div><div class="card__b"><p class="kind">{x(typ)}</p><h3>{n}</h3><p class="ind"><span>{t("ind")}</span> {x(ind)}</p><p>{x(d)}</p><p class="tags">{x(tags)}</p>{link}</div></article>'
     url = SITE + ("fr.html", "")[i]
     ld = json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "inLanguage": ("fr", "en")[i],
@@ -117,10 +121,10 @@ def page(i):
 </div></header>
 <main id="main">
 <section class="hero wrap"><div><p class="role">Full Stack Developer</p><h1>Mohamed<br>El Moustapha <span>Mohamed El Maouloud</span></h1><p class="lead"><strong>{t("h1")}</strong> {t("lead")}</p>
-<p class="acts"><a class="btn" href="#projects">{t("see")}</a><a class="btn btn--line" href="{LI}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn btn--line" href="https://github.com/Moustapha2230" target="_blank" rel="noopener">GitHub ↗</a><a class="btn btn--line" href="mailto:{MAIL}">E-mail</a></p></div>
+<p class="acts"><a class="btn" href="#projects">{t("see")}</a><a class="btn btn--line" href="{LI}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn btn--line" href="https://github.com/Moustapha2230" target="_blank" rel="noopener">GitHub ↗</a><a class="btn btn--line" href="{("cv/cv-fr.pdf","cv/cv-en.pdf")[i]}" download>{t("cv")} ↓</a><a class="btn btn--line" href="mailto:{MAIL}">E-mail</a></p></div>
 <img class="photo" src="images/photo.webp" width="580" height="700" alt="{NAME}"></section>
-<div class="wrap"><dl class="stats"><div><dd>5</dd><dt>{t("s1")}</dt></div><div><dd>3</dd><dt>{t("s2")}</dt></div><div><dd>{len({p[7][1] for p in PROJ})}</dd><dt>{t("s3")}</dt></div></dl></div>
-<div class="tick" aria-hidden="true"><div>{("".join(f"<span>{k}</span>" for k in "Angular,TypeScript,Laravel,Blade,PHP,Scrum,Node.js,React,Python,MySQL,REST API,PWA,Linux,Git".split(",")))*2}</div></div>
+<div class="wrap"><dl class="stats"><div><dd>5</dd><dt>{t("s1")}</dt></div><div><dd>4</dd><dt>{t("s2")}</dt></div><div><dd>{len({p[7][1] for p in PROJ})}</dd><dt>{t("s3")}</dt></div></dl></div>
+<div class="tick" aria-hidden="true"><div>{("".join(f"<span>{k}</span>" for k in "Angular,TypeScript,Laravel,PHP,React,Node.js,Flutter,React Native,Supabase,Firebase,Odoo,Python,MySQL,REST API,PWA,Docker,Git".split(",")))*2}</div></div>
 <section id="exp" class="wrap"><h2>{t("etitle")}</h2><ol class="rows jobs">{"".join(map(job,EXP))}</ol></section>
 <section id="projects" class="wrap"><h2>{t("ptitle")}</h2><div class="grid">{"".join(map(proj,PROJ))}</div></section>
 <section id="services" class="wrap"><h2>{t("stitle")}</h2><div class="serv">{"".join(f"<div><h3>{x(a)}</h3><p>{x(b)}</p></div>" for a,b in SERV)}</div></section>
