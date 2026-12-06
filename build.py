@@ -37,9 +37,9 @@ PROJ = [
  ("salati","Salati — صلاتي",("Application web, en binôme","Web app, built in a pair"),
   ("Horaires de prière via l'API AlAdhan avec repli hors ligne, Qibla, Tasbih et recherche de villes.","Prayer times through the AlAdhan API with offline fallback, Qibla, Tasbih and city search."),
   ("Angular 19 · TypeScript · PWA","Angular 19 · TypeScript · PWA"),"https://moustapha2230.github.io/salati/","demo",('Application religieuse', 'Faith & Lifestyle'),"salati"),
- (None,"UnivStage",("Gestion des stages","Internship management"),
-  ("Les entreprises publient leurs offres, les étudiants trouvent leur stage et les encadrants suivent les rapports.","Companies post offers, students find internships and supervisors follow the reports."),
-  ("Laravel · PHP · MySQL · AdminLTE","Laravel · PHP · MySQL · AdminLTE"),None,None,('Enseignement supérieur', 'Higher Education'),"univstage")]
+ ("univstage","UnivStage",("Plateforme de gestion des stages","Internship management platform"),
+  ("Plateforme qui réunit étudiants, entreprises et enseignants : recherche d'offres avec filtres, candidatures avec CV, favoris, notifications, messagerie, dépôt et notation des rapports, et administration avec statistiques et export CSV.","A platform connecting students, companies and teachers: filtered job search, applications with CV upload, favourites, notifications, messaging, report submission and grading, plus an admin area with statistics and CSV export."),
+  ("Laravel 10 · MySQL · Bootstrap 5 · Responsive","Laravel 10 · MySQL · Bootstrap 5 · Responsive"),None,None,('Enseignement supérieur', 'Higher Education'),"univstage")]
 SERV = [(("Sites web","Websites"),("Vitrines et sites institutionnels, adaptés au mobile et au référencement.","Showcase and institutional sites, mobile-friendly and SEO-ready.")),
  (("E-commerce","E-commerce"),("Catalogue, commandes et espace d'administration.","Catalogue, orders and an admin area.")),
  (("Applications et PWA","Apps and PWAs"),("Applications installables, utilisables hors ligne.","Installable applications that work offline.")),
