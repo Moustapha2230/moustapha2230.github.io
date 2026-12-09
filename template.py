@@ -6,8 +6,8 @@ T.update(
  hero_a=("Full Stack","Full Stack"), hero_b=("Developer.","Developer."),
  scroll=("Défiler","Scroll"),
  # *mot* = italique serif
- about_txt=("Je suis développeur *full stack.* Je conçois et développe des solutions logicielles de bout en bout, qui transforment les besoins métier en produits *fiables* et *évolutifs.* Formé dans deux écoles d'ingénieurs : *Polytechnique de Dakar* et *Polytechnique de Sfax.*",
-            "I'm a *full stack* developer. I design and develop end-to-end software solutions that turn business requirements into *reliable,* *scalable* products. Trained at two engineering schools: *Polytechnique Dakar* and *Polytechnique Sfax.*"),
+ about_txt=("Je suis développeur *full stack.* Formé dans deux écoles d'ingénieurs : *Polytechnique de Dakar* et *Polytechnique de Sfax.* Je conçois et développe des solutions logicielles de bout en bout, qui transforment les besoins métier en produits *fiables* et *évolutifs.*",
+            "I'm a *full stack* developer. Trained at two engineering schools: *Polytechnique Dakar* and *Polytechnique Sfax.* I design and develop end-to-end software solutions that turn business requirements into *reliable,* *scalable* products."),
  sel_a=("Projets","Selected"), sel_b=("réalisés.","projects."),
  exp_a=("Mon","My"), exp_b=("expérience.","experience."),
  do_a=("Ce que je fais,","What I do,"), do_b=("de bout en bout.","end to end."),
