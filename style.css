@@ -152,5 +152,5 @@ nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-dire
 .tech{grid-template-columns:1fr}
 .contact__grid{grid-template-columns:1fr}
 }
-@media(max-width:520px){.lang{display:none}.top__in{padding-left:18px}}
+@media(max-width:520px){.top__in{padding-left:18px;gap:6px}.top__r{gap:6px}.lang a{padding:5px 8px}#menu{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.js .reveal,.js .giant .w{opacity:1;transform:none}.js .about .w{opacity:1}}
